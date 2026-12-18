@@ -2,12 +2,12 @@
 
 > Course project from **Multimodal Intelligent System Design (MISD)**, The University of Tokyo, School of Engineering (Fall 2026), done during my exchange from INSA Lyon.
 >
-> **What is in this repository:** my report and my results. The assignment's starter code, tests and data pipeline were provided by the course and are **not** published here; I implemented the core components described below inside that framework and ran all experiments myself.
+> **What is in this repository:** my report and my results. The assignment's starter code, tests and data pipeline were provided by the course and are **not** published here; The missing components were coded with heavy help from AI coding assistants; my own work was mainly running the experiments, designing the ablations, analysing the results and writing the report.
 
 ## Summary
 I post-trained **Qwen3.5-2B**, a 2.23B-parameter vision-language model, to look at an icon and write the **SVG code** that redraws it, using **LoRA**, supervised fine-tuning (**SFT**) and reinforcement learning with **GRPO** (the method used for DeepSeek-R1).
 
-**Components I implemented:** the LoRA layer (initialisation, forward pass, weight merging), the **reward function** (render the SVG, blurred pixel error, missing-ink penalty, length penalty) and the core of **GRPO** (group-relative advantages, k3 KL estimator, correctly normalised policy-gradient loss). All 31 tests pass.
+**Components completed in the course framework:** the LoRA layer (initialisation, forward pass, weight merging), the **reward function** (render the SVG, blurred pixel error, missing-ink penalty, length penalty) and the core of **GRPO** (group-relative advantages, k3 KL estimator, correctly normalised policy-gradient loss). All 31 tests pass.
 
 **Compute:** SFT on 4,000 icons on my 6 GB laptop GPU (memory spilling into system RAM, 4h20); both GRPO runs and all evaluations on an **Azure NVIDIA T4 VM** that I set up and operated myself (SSH, tmux, scp).
 
